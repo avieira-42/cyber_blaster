@@ -23,7 +23,7 @@ void	space_render(t_game *game)
 	// to remove after collisions
 }
 
-static
+/*static
 void	stt_reload_handler(t_game *game)
 {
 	if (game->gun.first_i == -1)
@@ -36,7 +36,7 @@ void	stt_reload_handler(t_game *game)
 	if (game->reload->i - game->gun.first_i == 4
 			|| game->reload->i >= game->reload->count - 1)
 	{
-		//Mix_PlayChannel(1, game->gun_reload, 0);
+		Mix_PlayChannel(1, game->gun_reload, 0);
 		game->gun.ammo++;
 		game->gun.first_i = -1;
 	}
@@ -46,18 +46,18 @@ void	stt_reload_handler(t_game *game)
 		game->gun.first_i = -1;
 		game->reload->i = 0;
 	}
-}
+}*/
 
-static
+/*static
 void	stt_shooting_handler(t_game *game)
 {
 	game->walk->i = 0;
 	game->gun.first_i = -1;
-	/*if (game->player.shoot_sound == true)
+	if (game->player.shoot_sound == true)
 	{
 		Mix_PlayChannel(1, game->gun_shot, 0);
 		game->player.shoot_sound = false;
-	}*/
+	}
 	sprite_sheet_animate(&game->frame, game->shoot,
 			(t_vecf32){SCREEN_X / 5.3, SCREEN_Y / 3}, 1.6);
 	if (game->shoot->end == true)
@@ -66,9 +66,9 @@ void	stt_shooting_handler(t_game *game)
 		game->shoot->end = false;
 		game->shoot->i = 0;
 	}
-}
+}*/
 
-	static
+/*static
 void	stt_walking_handler(t_game *game)
 {
 	if (game->player.ori.x != 0 || game->player.ori.y != 0)
@@ -82,9 +82,9 @@ void	stt_walking_handler(t_game *game)
 		draw_texture(&game->frame, &game->walk->sheet[0],
 				(t_vecf32){SCREEN_X / 5.3, SCREEN_Y / 3}, 1.6);
 	}
-}
+}*/
 
-	static
+/*static
 void	stt_hands_render(t_game *game)
 {
 	if (game->player.reload == true && game->player.shoot == false)
@@ -96,9 +96,9 @@ void	stt_hands_render(t_game *game)
 		else
 			stt_walking_handler(game);
 	}
-}
+}*/
 
-	static
+/*static
 void	stt_cards_render(t_game *game)
 {
 	draw_texture(&game->frame,
@@ -108,7 +108,7 @@ void	stt_cards_render(t_game *game)
 			(t_vecf32){215, SCREEN_Y / 1.25}, 2);
 	draw_texture(&game->frame, &game->pill->sheet[0],
 			(t_vecf32){380, SCREEN_Y / 1.25}, 2);
-}
+}*/
 
 static
 void	stt_ads_render(t_game *game)
@@ -117,15 +117,15 @@ void	stt_ads_render(t_game *game)
 	sprite_sheet_update(game->ad_2);
 }
 
-	static
+/*static
 void	stt_hud_render(t_game *game)
 {
 	stt_hands_render(game);
 	stt_cards_render(game);
-}
+}*/
 
 void	sprites_render(t_game *game)
 {
-	stt_hud_render(game);
+	//stt_hud_render(game);
 	stt_ads_render(game);
 }

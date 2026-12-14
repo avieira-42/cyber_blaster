@@ -1,6 +1,6 @@
 #include <unistd.h>
-#include <SDL2/SDL.h>
-#include <SDL2/SDL_mixer.h>
+//#include <SDL2/SDL.h>
+//#include <SDL2/SDL_mixer.h>
 #include "../libs/minilibx-linux/mlx.h"
 #include "libft_math.h"
 #include "types.h"
@@ -31,8 +31,8 @@ void	player_init(t_game *game)
 	game->player.speed = 3;
 	game->player.speed_mod = 1;
 	game->player.mouse_mov = (t_vecf32){0, 0};
-	game->player.reload = false;
-	game->player.shoot = false;
+	//game->player.reload = false;
+	//game->player.shoot = false;
 	//game->player.shoot_sound = false;
 }
 
@@ -50,7 +50,7 @@ void	sprites_init(t_game *game)
 {
 	// HUD INIT
 	// hands
-	game->shoot = sprite_sheet_init(game->mlx_ptr,
+	/*game->shoot = sprite_sheet_init(game->mlx_ptr,
 			"assets/sprites/xpm/hud/hands/hands_shooting", 5, ".xpm");
 	game->shoot->sprites_per_frame = 2;
 	game->shoot->dt = &game->dt;
@@ -61,9 +61,9 @@ void	sprites_init(t_game *game)
 	game->reload = sprite_sheet_init(game->mlx_ptr,
 			"assets/sprites/xpm/hud/hands/hands_reloading", 33, ".xpm");
 	game->reload->sprites_per_frame = 3;
-	game->reload->dt = &game->dt;
+	game->reload->dt = &game->dt;*/
 	// cards
-	game->ammo = sprite_sheet_init(game->mlx_ptr,
+	/*game->ammo = sprite_sheet_init(game->mlx_ptr,
 			"assets/sprites/xpm/hud/hud_ammo/ammo", 10, ".xpm");
 	game->ammo->sprites_per_frame = 0;
 	game->ammo->dt = &game->dt;
@@ -74,7 +74,7 @@ void	sprites_init(t_game *game)
 	game->pill = sprite_sheet_init(game->mlx_ptr,
 			"assets/sprites/xpm/hud/hud_pill/pill", 2, ".xpm");
 	game->pill->sprites_per_frame = 0;
-	game->pill->dt = &game->dt;
+	game->pill->dt = &game->dt;*/
 	// BACKGROUND
 	/*game->city = sprite_sheet_init(game->mlx_ptr,
 			"assets/sprites/xpm/tiles/city", 5, ".xpm");
@@ -111,12 +111,12 @@ void	sprites_init(t_game *game)
 	game->current_step = game->step;
 }*/
 
-void	gun_init(t_game *game)
+/*void	gun_init(t_game *game)
 {
 	game->gun.ammo = 8;
 	game->gun.max_ammo = 8;
 	game->gun.first_i = -1;
-}
+}*/
 
 void	input_init(t_game *game)
 {

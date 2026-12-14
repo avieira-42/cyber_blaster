@@ -23,25 +23,25 @@ int     key_pressed(int keysym, void *arg)
 		game->cam.dist_mod += -1;
 	if (keysym == XK_i)
 		game->cam.dist_mod += 1;
-	if (keysym == XK_Shift_L)
+	/*if (keysym == XK_Shift_L)
 	{
 		game->player.speed_mod += 1;
 		game->walk->sprites_per_frame--;
-		//game->current_step = game->step_fast;
-	}
-	if (keysym == XK_p)
+		game->current_step = game->step_fast;
+	}*/
+	/*if (keysym == XK_p)
 	{
 		if (game->pause == false)
 			game->pause = true;
 		else
 			game->pause = false;
-	}
-	if (keysym == XK_r && game->gun.ammo < 8
+	}*/
+	/*if (keysym == XK_r && game->gun.ammo < 8
 			&& game->player.shoot == false)
 	{
 		if (game->player.reload == false)
 			game->player.reload = true;
-	}
+	}*/
 	if (keysym == XK_Escape)
 		free_displays();
 	return (1);
@@ -68,16 +68,16 @@ int     key_released(int keysym, void *arg)
 		game->cam.dist_mod += 1;
 	if (keysym == XK_i)
 		game->cam.dist_mod += -1;
-	if (keysym == XK_Shift_L)
+	/*if (keysym == XK_Shift_L)
 	{
 		game->player.speed_mod += -1;
 		game->walk->sprites_per_frame++;
-		//game->current_step = game->step;
-	}
+		game->current_step = game->step;
+	}*/
 	return (1);
 }
 
-int	mouse_pressed(int keysym, int x, int y, void *arg)
+/*int	mouse_pressed(int keysym, int x, int y, void *arg)
 {
 	t_game  *game;
 
@@ -92,12 +92,12 @@ int	mouse_pressed(int keysym, int x, int y, void *arg)
 		game->player.reload = false;
 		//game->player.shoot_sound = true;
 	}
-	/*else if (keysym == 1 && game->gun.ammo == 0)
-		Mix_PlayChannel(3, game->no_ammo, 0);*/
+	else if (keysym == 1 && game->gun.ammo == 0)
+		Mix_PlayChannel(3, game->no_ammo, 0);
 	return (1);
-}
+}*/
 
-int	mouse_released(int keysym, int x, int y, void *arg)
+/*int	mouse_released(int keysym, int x, int y, void *arg)
 {
 	t_game  *game;
 
@@ -106,10 +106,10 @@ int	mouse_released(int keysym, int x, int y, void *arg)
 	(void)y;
 	(void)game;
 	(void)keysym;
-	/*if (keysym == 1)
-		game->player.shoot = true;*/
+	if (keysym == 1)
+		game->player.shoot = true;
 	return (1);
-}
+}*/
 
 int	mouse_move(int x, int y, void *arg)
 {
