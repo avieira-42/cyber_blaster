@@ -22,15 +22,3 @@ void	space_render(t_game *game)
 		player_draw(game, map_tile);
 	// to remove after collisions
 }
-
-static
-void	stt_ads_render(t_game *game)
-{
-	sprite_sheet_update(game->ad_1);
-	sprite_sheet_update(game->ad_2);
-}
-
-void	sprites_render(t_game *game)
-{
-	stt_ads_render(game);
-}

@@ -27,7 +27,6 @@ void	render(t_game *game)
 {
 	window_clear(&game->frame, 0x000000);
 	space_render(game);
-	sprites_render(game);
 	mlx_put_image_to_window(game->mlx_ptr, game->win_ptr,
 			game->frame.img, 0, 0);
 }

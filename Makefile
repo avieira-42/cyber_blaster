@@ -35,7 +35,6 @@ RENDER = code/draw_line.c\
          code/column_render.c\
          code/space_render.c\
          code/render.c\
-         code/animate.c
 
 LIBFT_MATH = code/libft_math.c
 

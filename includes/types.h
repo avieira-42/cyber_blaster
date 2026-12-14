@@ -1,8 +1,6 @@
 #ifndef TYPES_H
 #define TYPES_H
 
-//#include <SDL2/SDL.h>
-//#include <SDL2/SDL_mixer.h>
 #include "libft_math.h"
 #include <stdio.h>
 #include <stdbool.h>
@@ -70,7 +68,6 @@ typedef struct s_player
 	float		speed_mod;
 	bool		reload;
 	bool		shoot;
-	//bool		shoot_sound;
 }	t_player;
 
 typedef struct	s_ray
@@ -111,13 +108,6 @@ typedef	struct	s_map
 	char		*grid[500];
 }	t_map;
 
-/*typedef struct	s_gun
-{
-	int32_t	ammo;
-	int32_t	max_ammo;
-	int32_t	first_i;
-}	t_gun;*/
-
 typedef struct s_game
 {
 	//	definitive
@@ -127,8 +117,6 @@ typedef struct s_game
 	void		*mlx_ptr;
 	void		*win_ptr;
 	t_img		frame;
-	//bool		pause;
-	//t_gun		gun;
 
 	//	MAYBE TMP
 	int32_t		vd;
@@ -136,31 +124,15 @@ typedef struct s_game
 	float		dt;
 	int32_t		start;
 	int32_t		here;
-	// sounds
-	/*Mix_Chunk	*no_ammo;
-	Mix_Chunk	*gun_shot;
-	Mix_Chunk	*gun_reload;
-	Mix_Chunk	*step;
-	Mix_Chunk	*step_fast;
-	Mix_Chunk	*current_step;*/
 	// inputs
 	bool		mouse_l;
-	// hud
-	//t_anim	*reload;
-	//t_anim	*shoot;
 	t_anim	*walk;
-	//t_anim	*ammo;
-	//t_anim	*health;
-	//t_anim	*pill;
-	//t_anim	*city;
 	// tiles
 	t_anim	*ad_1;
 	t_anim	*ad_2;
 	t_anim	*wall;
 	t_anim	*floor;
 	t_anim	*ceiling;
-	// background
-	// enemies
 }	t_game;
 
 #endif
