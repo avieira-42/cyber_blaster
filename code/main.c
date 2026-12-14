@@ -23,7 +23,7 @@ void	update(t_game *game)
 	camera_move(&game->player, &game->cam);
 }
 
-void	background_render(t_game *game)
+/*void	background_render(t_game *game)
 {
 	int32_t	i;
 
@@ -44,12 +44,12 @@ void	background_render(t_game *game)
 	}
 	draw_texture(&game->frame, &game->city->sheet[i],
 			(t_vecf32){0,0}, 1);
-}
+}*/
 
 void	render(t_game *game)
 {
 	window_clear(&game->frame, 0x000000);
-	background_render(game);
+	//background_render(game);
 	//debug
 	space_render(game);
 	//debug
@@ -78,7 +78,7 @@ void	game_init(t_game *game)
 	player_init(game);
 	cam_init(&game->cam, game->player);
 	sprites_init(game);
-	audio_init(game);
+	//audio_init(game);
 	gun_init(game);
 	input_init(game);
 

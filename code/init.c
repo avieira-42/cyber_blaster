@@ -33,7 +33,7 @@ void	player_init(t_game *game)
 	game->player.mouse_mov = (t_vecf32){0, 0};
 	game->player.reload = false;
 	game->player.shoot = false;
-	game->player.shoot_sound = false;
+	//game->player.shoot_sound = false;
 }
 
 void	cam_init(t_cam *cam, t_player player)
@@ -76,10 +76,10 @@ void	sprites_init(t_game *game)
 	game->pill->sprites_per_frame = 0;
 	game->pill->dt = &game->dt;
 	// BACKGROUND
-	game->city = sprite_sheet_init(game->mlx_ptr,
+	/*game->city = sprite_sheet_init(game->mlx_ptr,
 			"assets/sprites/xpm/tiles/city", 5, ".xpm");
 	game->city->sprites_per_frame = 0;
-	game->city->dt = &game->dt;
+	game->city->dt = &game->dt;*/
 	// WALLS
 	game->ad_1 = sprite_sheet_init(game->mlx_ptr,
 			"assets/sprites/xpm/tiles/ad_1/ad1_", 25, ".xpm");
@@ -98,7 +98,7 @@ void	sprites_init(t_game *game)
 	// WALLS
 }
 
-void	audio_init(t_game *game)
+/*void	audio_init(t_game *game)
 {
 	SDL_Init(SDL_INIT_AUDIO);
 	Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048);
@@ -109,7 +109,7 @@ void	audio_init(t_game *game)
 	game->step_fast = Mix_LoadWAV("assets/audio/step_fast.wav");
 	game->no_ammo = Mix_LoadWAV("assets/audio/no_ammo.wav");
 	game->current_step = game->step;
-}
+}*/
 
 void	gun_init(t_game *game)
 {

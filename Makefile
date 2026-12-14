@@ -1,7 +1,7 @@
 LDFLAGS = -L $(LIBFT_DIR) -lft \
           -L $(MLX_DIR) -lmlx \
           -lX11 -lbsd -lXext -lm
-SDLFLAGS = -lSDL2 -lSDL2_mixer -lSDL2main
+#SDLFLAGS = -lSDL2 -lSDL2_mixer -lSDL2main
 
 OPTIMIZE = -O3
 
@@ -74,7 +74,7 @@ bin/%.o: code/%.c | bin
 	@$(CC) -c $< -o $@
 
 game: $(PROGRAM) $(MLX) $(LIBFT)
-	cc $(CFLAGS) $(PROGRAM) $(SDLFLAGS) $(LDFLAGS) -o game
+	cc $(CFLAGS) $(PROGRAM) $(LDFLAGS) -o game
 
 bin:
 	@mkdir bin

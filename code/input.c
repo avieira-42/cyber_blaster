@@ -26,8 +26,8 @@ int     key_pressed(int keysym, void *arg)
 	if (keysym == XK_Shift_L)
 	{
 		game->player.speed_mod += 1;
-		game->current_step = game->step_fast;
 		game->walk->sprites_per_frame--;
+		//game->current_step = game->step_fast;
 	}
 	if (keysym == XK_p)
 	{
@@ -71,8 +71,8 @@ int     key_released(int keysym, void *arg)
 	if (keysym == XK_Shift_L)
 	{
 		game->player.speed_mod += -1;
-		game->current_step = game->step;
 		game->walk->sprites_per_frame++;
+		//game->current_step = game->step;
 	}
 	return (1);
 }
@@ -89,11 +89,11 @@ int	mouse_pressed(int keysym, int x, int y, void *arg)
 	{
 		game->gun.ammo--;
 		game->player.shoot = true;
-		game->player.shoot_sound = true;
 		game->player.reload = false;
+		//game->player.shoot_sound = true;
 	}
-	else if (keysym == 1 && game->gun.ammo == 0)
-		Mix_PlayChannel(3, game->no_ammo, 0);
+	/*else if (keysym == 1 && game->gun.ammo == 0)
+		Mix_PlayChannel(3, game->no_ammo, 0);*/
 	return (1);
 }
 

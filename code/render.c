@@ -36,7 +36,7 @@ void	stt_reload_handler(t_game *game)
 	if (game->reload->i - game->gun.first_i == 4
 			|| game->reload->i >= game->reload->count - 1)
 	{
-		Mix_PlayChannel(1, game->gun_reload, 0);
+		//Mix_PlayChannel(1, game->gun_reload, 0);
 		game->gun.ammo++;
 		game->gun.first_i = -1;
 	}
@@ -53,11 +53,11 @@ void	stt_shooting_handler(t_game *game)
 {
 	game->walk->i = 0;
 	game->gun.first_i = -1;
-	if (game->player.shoot_sound == true)
+	/*if (game->player.shoot_sound == true)
 	{
 		Mix_PlayChannel(1, game->gun_shot, 0);
 		game->player.shoot_sound = false;
-	}
+	}*/
 	sprite_sheet_animate(&game->frame, game->shoot,
 			(t_vecf32){SCREEN_X / 5.3, SCREEN_Y / 3}, 1.6);
 	if (game->shoot->end == true)

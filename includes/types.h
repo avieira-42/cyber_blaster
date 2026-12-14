@@ -1,8 +1,8 @@
 #ifndef TYPES_H
 #define TYPES_H
 
-#include <SDL2/SDL.h>
-#include <SDL2/SDL_mixer.h>
+//#include <SDL2/SDL.h>
+//#include <SDL2/SDL_mixer.h>
 #include "libft_math.h"
 #include <stdio.h>
 #include <stdbool.h>
@@ -70,7 +70,7 @@ typedef struct s_player
 	float		speed_mod;
 	bool		reload;
 	bool		shoot;
-	bool		shoot_sound;
+	//bool		shoot_sound;
 }	t_player;
 
 typedef struct	s_ray
@@ -137,12 +137,12 @@ typedef struct s_game
 	int32_t		start;
 	int32_t		here;
 	// sounds
-	Mix_Chunk	*no_ammo;
+	/*Mix_Chunk	*no_ammo;
 	Mix_Chunk	*gun_shot;
 	Mix_Chunk	*gun_reload;
 	Mix_Chunk	*step;
 	Mix_Chunk	*step_fast;
-	Mix_Chunk	*current_step;
+	Mix_Chunk	*current_step;*/
 	// inputs
 	bool		mouse_l;
 	// hud
