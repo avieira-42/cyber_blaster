@@ -2,7 +2,7 @@
 #include "render.h"
 #include "ray_cast.h"
 
-void	ray_draw(t_game *game, t_player player, t_ray ray, int32_t x)
+void	ray_draw(t_game *game, t_ray ray, int32_t x)
 {
 	if (ray.hit == true)
 	{
@@ -19,13 +19,13 @@ void	ray_draw(t_game *game, t_player player, t_ray ray, int32_t x)
 	if (!ray.hit)
 		return ;
 	if (ray.wall == 1)
-		column_render(&game->frame, ray, player, x, &game->ad_1->sheet[game->ad_1->i]);
+		column_render(&game->frame, ray, x, &game->ad_1->sheet[game->ad_1->i]);
 	else if (ray.wall == 2)
-		column_render(&game->frame, ray, player, x, &game->ad_2->sheet[game->ad_2->i]);
+		column_render(&game->frame, ray, x, &game->ad_2->sheet[game->ad_2->i]);
 	else if (ray.wall == 3)
-		column_render(&game->frame, ray, player, x, &game->wall->sheet[0]);
+		column_render(&game->frame, ray, x, &game->wall->sheet[0]);
 	else if (ray.wall == 4)
-		column_render(&game->frame, ray, player, x, &game->wall->sheet[1]);
+		column_render(&game->frame, ray, x, &game->wall->sheet[1]);
 }
 
 void	fov_draw(t_game *game)
@@ -40,7 +40,7 @@ void	fov_draw(t_game *game)
 		ray.dir.x = game->player.dir.x + game->cam.dir.x * camera_x;
 		ray.dir.y = game->player.dir.y + game->cam.dir.y * camera_x;
 		ray_cast(game, &ray);
-		ray_draw(game, game->player, ray, x);
+		ray_draw(game, ray, x);
 		x++;
 	}
 }

@@ -3,44 +3,24 @@
 #include "types.h"
 #include "libft_math.h"
 
-t_column	column_init(t_ray ray, t_player player, int32_t x)
+t_column	column_init(t_ray ray, int32_t x)
 {
 	t_column	column;
-	float		offset;
-
-	// calculate perp_wall_dist
-	/*if (ray.side == 0)
-		ray.perp_wall_dist = (ray.p_map_pos.x - ray.p_pos.x
-				+ (1 - ray.step_ori.x) / 2.0f) / ray.dir.x;
-	else
-		ray.perp_wall_dist = (ray.p_map_pos.y - ray.p_pos.y
-				+ (1 - ray.step_ori.y) / 2.0f) / ray.dir.y;*/
 
 	ray.perp_wall_dist = ray.final_len;
     if (ray.perp_wall_dist < 0.0001f)
         ray.perp_wall_dist = 0.0001f;
-
-	//	calculate height of line to be drawn
     column.height = SCREEN_Y / ray.perp_wall_dist;
 	column.old_start_y = 0;
-
-	// calculate lowest and highest pixel to fill in current stripe
 	column.end.x = x;
 	column.start.x = x;
-	//column.start.y = -column.height / 2 + player.mouse_mov.y / 2;
-	//column.end.y = column.height / 2 + player.mouse_mov.y / 2;
-	offset = player.mouse_mov.y / 2;
-	column.start.y = SCREEN_Y / 2 - column.height / 2 + offset;
-	column.end.y   = SCREEN_Y / 2 + column.height / 2 + offset;
-
-	// WALL LIMIT RENDER FIX >>>>>
+	column.start.y = SCREEN_Y / 2 - column.height / 2;
+	column.end.y   = SCREEN_Y / 2 + column.height / 2;
 	column.old_start_y = column.start.y;
 	if (column.start.y < 0)
 		column.start.y = 0;
 	if (column.end.y >= SCREEN_Y)
 		column.end.y = SCREEN_Y - 1;
-	// <<<<< WALL LIMIT RENDER FIX
-
 	return (column);
 }
 
@@ -94,9 +74,9 @@ void column_pixel_put(t_img *frame, t_ray ray,
     }
 }
 
-void	column_render(t_img *frame, t_ray ray, t_player player, int32_t x, t_img *img)
+void	column_render(t_img *frame, t_ray ray, int32_t x, t_img *img)
 {
-	t_column const	column = column_init(ray, player, x);
+	t_column const	column = column_init(ray, x);
 
 	column_pixel_put(frame, ray, column, img);
 }

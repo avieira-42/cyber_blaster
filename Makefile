@@ -84,9 +84,9 @@ $(MLX):
 	make -C $(MLX_DIR)
 
 clean:
-	@rm game
+	@rm -rf game
 
-fclean:
+fclean: clean
 	@rm -rf bin
 
 re: fclean game
