@@ -62,7 +62,6 @@ typedef struct s_player
 	t_vecf32	dir;
 	t_vecf32	pos;
 	t_vecf32	ori;
-	t_vecf32	mouse_mov;
 	int32_t		dir_mod;
 	float		speed;
 	float		speed_mod;
@@ -125,7 +124,6 @@ typedef struct s_game
 	int32_t		start;
 	int32_t		here;
 	// inputs
-	bool		mouse_l;
 	t_anim	*walk;
 	// tiles
 	t_anim	*ad_1;

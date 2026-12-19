@@ -28,7 +28,6 @@ void	player_init(t_game *game)
 	game->player.dir_mod = 0;
 	game->player.speed = 3;
 	game->player.speed_mod = 1;
-	game->player.mouse_mov = (t_vecf32){0, 0};
 }
 
 void	cam_init(t_cam *cam, t_player player)
@@ -58,9 +57,4 @@ void	sprites_init(t_game *game)
 	game->floor = sprite_sheet_init(game->mlx_ptr,
 			"assets/sprites/xpm/tiles/floor", 1, ".xpm");
 	game->floor->sprites_per_frame = 0;
-}
-
-void	input_init(t_game *game)
-{
-	game->mouse_l = false;
 }

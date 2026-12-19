@@ -40,51 +40,24 @@ void		player_move(t_game *game, t_player *player, t_cam *cam, float dt)
 	increment_vec = vec_sum(increment_vec_x, increment_vec_y);
 	increment_vec_x = (t_vecf32){increment_vec.x, 0};
 	increment_vec_y = (t_vecf32){0, increment_vec.y};
-
-	// TODO: try to make the player go back a little bit in the opposite direction to which it would go if colliding
-
-	//t_vecf32	old_pos = player->pos;
 	if (collision_check(game, vec_sum(increment_vec_x, player->pos)) == false)
 		player->pos = vec_sum(increment_vec_x, player->pos);
 	if (collision_check(game, vec_sum(increment_vec_y, player->pos)) == false)
-		player->pos = vec_sum(increment_vec_y, player->pos);
-	/*if (old_pos.x != player->pos.x || old_pos.y != player->pos.y)
-		Mix_PlayChannel(-1, game->current_step, 0);*/
-
-	if (player->mouse_mov.x == 0)
-	{
-		if (player->dir_mod == -1)
-			player->dir = vec_rotate(player->dir, 1, RIGHT);
-		if (player->dir_mod == 1)
-			player->dir = vec_rotate(player->dir, 1, LEFT);
-	}
-	else
-	{
-		if (player->mouse_mov.x > 0.)
-			player->dir = vec_rotate(player->dir, player->mouse_mov.x, RIGHT);
-		if (player->mouse_mov.x < 0.)
-			player->dir = vec_rotate(player->dir, player->mouse_mov.x * -1, LEFT);
-	}
+        player->pos = vec_sum(increment_vec_y, player->pos);
+    if (player->dir_mod == -1)
+        player->dir = vec_rotate(player->dir, 1, RIGHT);
+    if (player->dir_mod == 1)
+        player->dir = vec_rotate(player->dir, 1, LEFT);
 }
 
 void	camera_move(t_player *player, t_cam *cam)
 {
-	if (player->mouse_mov.x == 0)
-	{
-		if (player->dir_mod == -1)
-			cam->dir = vec_rotate(cam->dir, 1, RIGHT);
-		if (player->dir_mod == 1)
-			cam->dir = vec_rotate(cam->dir, 1, LEFT);
-	}
-	else
-	{
-		if (player->mouse_mov.x > 0.)
-			cam->dir = vec_rotate(cam->dir, player->mouse_mov.x, RIGHT);
-		if (player->mouse_mov.x < 0.)
-			cam->dir = vec_rotate(cam->dir, player->mouse_mov.x * -1, LEFT);
-	}
-	cam->dist += 0.1 * cam->dist_mod;
-	if (cam->dist <= 1)
-		cam->dist = 1;
-	cam->pos = vec_sum(player->pos, vec_scalar_mult(player->dir, cam->dist));
+    if (player->dir_mod == -1)
+        cam->dir = vec_rotate(cam->dir, 1, RIGHT);
+    if (player->dir_mod == 1)
+        cam->dir = vec_rotate(cam->dir, 1, LEFT);
+    cam->dist += 0.1 * cam->dist_mod;
+    if (cam->dist <= 1)
+        cam->dist = 1;
+    cam->pos = vec_sum(player->pos, vec_scalar_mult(player->dir, cam->dist));
 }
