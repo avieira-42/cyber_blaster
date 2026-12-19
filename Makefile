@@ -33,7 +33,6 @@ UPDATE = code/update.c
 RENDER = code/draw_line.c\
          code/pixel_put.c\
          code/column_render.c\
-         code/space_render.c\
          code/render.c\
 
 LIBFT_MATH = code/libft_math.c

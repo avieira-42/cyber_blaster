@@ -77,26 +77,5 @@ void	column_render(t_img *frame, t_ray ray, t_player player, int32_t x, t_img *i
 {
 	t_column const	column = column_init(ray, player, x);
 
-	// Draw Column
-	/*if (ray.color != 0x777777 && ray.color != 0xFF00FF)
-	{
-		if (ray.dir.x > 0)
-		{
-			if (ray.dir.y > 0)
-				ray.color = RED;
-			else
-				ray.color = BLUE;
-		}
-		else
-		{
-			if (ray.dir.y > 0)
-				ray.color = WHITE;
-			else
-				ray.color = GREEN;
-		}
-	}
-	line_draw_bresenham(column.start, column.end, frame, ray.color);*/
-
 	column_pixel_put(frame, ray, column, img);
-	line_draw_bresenham((t_vecf32){column.end.x, SCREEN_Y}, column.end, frame, 0x444444);
 }

@@ -2,31 +2,6 @@
 #include "render.h"
 #include "types.h"
 
-// Simple DDA line (your original)
-void line_draw(t_vecf32 a, t_vecf32 b, t_img *frame, int color)
-{
-    size_t      i;
-    t_vecf32    line = vec_sub(a, b);
-    int         x;
-    int         y;
-    size_t      max = vec_max_coord(a);
-
-    if (max != 0)
-    {
-        x = line.x / max;
-        y = line.y / max;
-        i = 0;
-        while (i < max)
-        {
-            a.x += x;
-            a.y += y;
-            frame_pixel_put(frame, a.x, a.y, color);
-            i++;
-        }
-    }
-}
-
-// Fully correct Bresenham (unified version)
 void line_draw_bresenham(t_vecf32 a, t_vecf32 b, t_img *frame, int color)
 {
     int x0 = (int)a.x;
@@ -61,23 +36,5 @@ void line_draw_bresenham(t_vecf32 a, t_vecf32 b, t_img *frame, int color)
             err += dx;
             y0 += sy;
         }
-    }
-}
-
-// Rectangle fill (your original)
-void quad_draw(t_vecf32 a, t_img *frame, int color, t_vecf32 len)
-{
-    int x;
-    int y = 0;
-
-    while (y < len.y)
-    {
-        x = 0;
-        while (x < len.x)
-        {
-            frame_pixel_put(frame, a.x + x, a.y + y, color);
-            x++;
-        }
-        y++;
     }
 }
