@@ -109,6 +109,8 @@ void	ray_cast(t_game *game, t_ray *ray)
 			ray->ray_len.y += ray->step_size.y;
 			ray->side = 1;
 		}
+        if (ray->final_len >= game->vd)
+            break ;
 		if (steps >= (float)game->vd)
 			break;
 		if (ray->p_map_pos.x < game->map.width

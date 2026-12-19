@@ -31,7 +31,7 @@ int32_t	get_color(const t_img *image, int32_t x, int32_t y)
 {
 	int32_t	*color;
 
-	if (x < 0 || x >= image->width || y < 0 || y > image->height)
+	if (x < 0 || x >= image->width || y < 0 || y >= image->height)
 		return (0);
 	color = (int32_t *) (image->addr + x * (image->bpp / 8) + y * image->l_len);
 	return (*color);
