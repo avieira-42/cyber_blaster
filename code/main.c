@@ -48,10 +48,6 @@ void	game_init(t_game *game)
 	player_init(game);
 	cam_init(&game->cam, game->player);
 	sprites_init(game);
-
-	// DEBUG
-	game->here = 0;
-	game->start = 0;
 }
 
 int	main(int argc, char **argv)
