@@ -15,6 +15,14 @@
 #define SCREEN_X 1920.0
 #define SCREEN_Y 1024.0
 
+enum e_orientation
+{
+    NORTH,
+    SOUTH,
+    EAST,
+    WEST
+};
+
 typedef struct	s_img
 {
 	void	*img;
@@ -56,6 +64,7 @@ typedef struct	s_ray
 	t_vecf32	step_size;
 	t_vecf32	ray_len;
 	t_vecf32	hit_pos;
+    int32_t     orientation;
 	int32_t		color;
 	int32_t		side;
 	int32_t		wall;

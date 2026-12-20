@@ -117,16 +117,28 @@ void	ray_cast(t_game *game, t_ray *ray)
 				&& ray->p_map_pos.y < game->map.height
 				&& ray->p_map_pos.x >= 0 && ray->p_map_pos.y >= 0)
 		{
-			if (game->map.grid[ray->p_map_pos.y][ray->p_map_pos.x] == '1'
-					|| game->map.grid[ray->p_map_pos.y][ray->p_map_pos.x] == '2'
-					|| game->map.grid[ray->p_map_pos.y][ray->p_map_pos.x] == '3'
-					|| game->map.grid[ray->p_map_pos.y][ray->p_map_pos.x] == '4')
+			if (game->map.grid[ray->p_map_pos.y][ray->p_map_pos.x] == '1')
 			{
-				ray->hit = true;
-				ray->wall = game->map.grid[ray->p_map_pos.y][ray->p_map_pos.x] - '0';
-			}
-		}
-	}
-	if (ray->hit == true)
-		ray->wall_x = stt_calculate_wall_x(*ray);
+                ray->hit = true;
+                ray->wall = game->map.grid[ray->p_map_pos.y][ray->p_map_pos.x] - '0';
+
+                if (ray->side == 0)
+                {
+                    if (ray->dir.x > 0)
+                        ray->orientation = WEST;
+                    else
+                        ray->orientation = EAST;
+                }
+                else
+                {
+                    if (ray->dir.y > 0)
+                        ray->orientation = NORTH;
+                    else
+                        ray->orientation = SOUTH;
+                }
+            }
+        }
+    }
+    if (ray->hit == true)
+        ray->wall_x = stt_calculate_wall_x(*ray);
 }

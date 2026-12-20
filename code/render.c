@@ -18,13 +18,13 @@ void	ray_draw(t_game *game, t_ray ray, int32_t x)
 	}
 	if (!ray.hit)
 		return ;
-	if (ray.wall == 1)
+	if (ray.orientation == NORTH)
 		column_render(&game->frame, ray, x, game->wall_north);
-	else if (ray.wall == 2)
+	else if (ray.orientation == SOUTH)
 		column_render(&game->frame, ray, x, game->wall_south);
-	else if (ray.wall == 3)
+	else if (ray.orientation == EAST)
 		column_render(&game->frame, ray, x, game->wall_east);
-	else if (ray.wall == 4)
+	else if (ray.orientation == WEST)
 		column_render(&game->frame, ray, x, game->wall_west);
 }
 
