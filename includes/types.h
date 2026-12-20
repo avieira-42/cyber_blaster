@@ -15,14 +15,6 @@
 #define SCREEN_X 1920.0
 #define SCREEN_Y 1024.0
 
-typedef enum	e_card
-{
-	N,
-	S,
-	E,
-	W,
-}	t_card;
-
 typedef struct	s_img
 {
 	void	*img;
@@ -34,20 +26,6 @@ typedef struct	s_img
 	int32_t	height;;
 }	t_img;
 
-typedef struct	s_anim
-{
-	int32_t		i;
-	int32_t		sprites_per_frame;
-	t_img		*sheet;
-	float		counter;
-	int32_t		count;
-	char		*base_path;
-	char		*file_type;
-	bool		end;
-	float		*dt;
-
-}	t_anim;
- 
 typedef struct	s_cam
 {
 	t_vecf32	pos;
@@ -123,14 +101,11 @@ typedef struct s_game
 	float		dt;
 	int32_t		start;
 	int32_t		here;
-	// inputs
-	t_anim	*walk;
-	// tiles
-	t_anim	*ad_1;
-	t_anim	*ad_2;
-	t_anim	*wall;
-	t_anim	*floor;
-	t_anim	*ceiling;
+	// walls
+	t_img	*wall_north;
+	t_img	*wall_south;
+	t_img	*wall_east;
+    t_img   *wall_west;
 }	t_game;
 
 #endif

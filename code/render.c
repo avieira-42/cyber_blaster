@@ -19,13 +19,13 @@ void	ray_draw(t_game *game, t_ray ray, int32_t x)
 	if (!ray.hit)
 		return ;
 	if (ray.wall == 1)
-		column_render(&game->frame, ray, x, &game->ad_1->sheet[game->ad_1->i]);
+		column_render(&game->frame, ray, x, game->wall_north);
 	else if (ray.wall == 2)
-		column_render(&game->frame, ray, x, &game->ad_2->sheet[game->ad_2->i]);
+		column_render(&game->frame, ray, x, game->wall_south);
 	else if (ray.wall == 3)
-		column_render(&game->frame, ray, x, &game->wall->sheet[0]);
+		column_render(&game->frame, ray, x, game->wall_east);
 	else if (ray.wall == 4)
-		column_render(&game->frame, ray, x, &game->wall->sheet[1]);
+		column_render(&game->frame, ray, x, game->wall_west);
 }
 
 void	fov_draw(t_game *game)

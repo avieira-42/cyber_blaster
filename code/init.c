@@ -37,24 +37,17 @@ void	cam_init(t_cam *cam, t_player player)
 	cam->half_len = 10;
 	cam->dir = (t_vecf32){-0.71, 0.71};
 	cam->pos = vec_sum(player.pos,
-				vec_scalar_mult(player.dir, cam->dist));
+            vec_scalar_mult(player.dir, cam->dist));
 }
 
 void	sprites_init(t_game *game)
 {
-	// WALLS
-	game->ad_1 = sprite_sheet_init(game->mlx_ptr,
-			"assets/sprites/xpm/tiles/ad_1/ad1_", 25, ".xpm");
-	game->ad_1->dt = &game->dt;
-	game->ad_1->sprites_per_frame = 3;
-	game->ad_2 = sprite_sheet_init(game->mlx_ptr,
-			"assets/sprites/xpm/tiles/ad_2/ad2_", 77, ".xpm");
-	game->ad_2->dt = &game->dt;
-	game->ad_2->sprites_per_frame = 3;
-	game->wall = sprite_sheet_init(game->mlx_ptr,
-			"assets/sprites/xpm/tiles/lab", 4, ".xpm");
-	game->wall->sprites_per_frame = 0;
-	game->floor = sprite_sheet_init(game->mlx_ptr,
-			"assets/sprites/xpm/tiles/floor", 1, ".xpm");
-	game->floor->sprites_per_frame = 0;
+	game->wall_north = sprite_sheet_init(game->mlx_ptr,
+			"assets/sprites/tiles/castle/castle_north.xpm");
+	game->wall_south = sprite_sheet_init(game->mlx_ptr,
+			"assets/sprites/tiles/castle/castle_south.xpm");
+	game->wall_east = sprite_sheet_init(game->mlx_ptr,
+			"assets/sprites/tiles/castle/castle_east.xpm");
+	game->wall_west = sprite_sheet_init(game->mlx_ptr,
+			"assets/sprites/tiles/castle/castle_west.xpm");
 }
